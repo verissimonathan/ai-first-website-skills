@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visibilidade em busca e IA"
+  short_description: "Meça busca, citações, tráfego e conversões"
+  default_prompt: "Use $search-visibility-monitoring para analisar a visibilidade e as conversões com os dados disponíveis, ou estabelecer um baseline."

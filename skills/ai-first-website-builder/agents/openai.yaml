@@ -1,0 +1,4 @@
+interface:
+  display_name: "Construção de sites AI-First"
+  short_description: "Coordene estratégia, conteúdo e construção do site"
+  default_prompt: "Use $ai-first-website-builder para planejar ou construir o site a partir do briefing e do estágio atual do projeto."

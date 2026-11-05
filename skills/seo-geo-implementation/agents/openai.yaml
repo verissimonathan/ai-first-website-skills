@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO técnico e descoberta por IA"
+  short_description: "Audite e corrija SEO técnico e acesso de crawlers"
+  default_prompt: "Use $seo-geo-implementation para auditar e corrigir o SEO técnico deste projeto no escopo autorizado."

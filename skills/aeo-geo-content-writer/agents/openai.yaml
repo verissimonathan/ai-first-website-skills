@@ -1,0 +1,4 @@
+interface:
+  display_name: "Conteúdo SEO, AEO e GEO"
+  short_description: "Crie conteúdo útil com fontes e intenção clara"
+  default_prompt: "Use $aeo-geo-content-writer para preparar o conteúdo solicitado com fontes verificáveis e handoff editorial."

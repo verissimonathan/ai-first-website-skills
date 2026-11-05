@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prontidão SEO, AEO e GEO"
+  short_description: "Verifique o que falta para lançar ou melhorar o site"
+  default_prompt: "Use $website-launch-readiness para avaliar este site com evidências, prioridades e um plano de correções no escopo autorizado."
