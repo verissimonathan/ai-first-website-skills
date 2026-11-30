@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+skill_dir="$(cd -- "$(dirname -- "$0")/.." && pwd -P)"
+export CLAUDE_SEO_DATA_DIR="${CLAUDE_SEO_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/ai-first-website-skills/claude-seo}"
+exec bash "$skill_dir/.bundle/scripts/claude-seo" "$@"

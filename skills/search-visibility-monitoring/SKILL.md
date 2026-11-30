@@ -28,6 +28,8 @@ Monitoramento nesta skill significa método de acompanhamento. Agendamento, aler
 5. Se perguntas em assistentes fizerem parte do pedido, aplicar o [protocolo de observação](references/observation-protocol.md), preservando respostas e falhas de coleta. Consulta por amostra não mede todo o mercado.
 6. Relatar achados, incerteza e ações priorizadas. Handoff técnico a `seo-geo-implementation` e editorial a `aeo-geo-content-writer` quando disponíveis e no escopo. Um relatório não autoriza publicar correções/artigos.
 
+Use resultados de $claude-seo drift, google ou geo, quando disponíveis, como evidências datadas junto às fontes do projeto. Preserve a cobertura e o método de observação de cada fonte.
+
 ## Contrato de saída
 
 `project, domain, mode, period, timezone, market, sources, coverage, definitions, metrics, comparison_status, observations, limitations, actions, owner, next_review`

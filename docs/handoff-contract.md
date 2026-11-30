@@ -28,7 +28,10 @@ Para múltiplos clientes, manter contexto, credenciais e resultados isolados por
 | Writer → técnica | Conteúdo aprovado ou rascunho explicitamente marcado, URL proposta, metadados, links e marcação candidata | Integração no site e verificação técnica, se autorizada |
 | Builder/técnica → readiness | Versão, rotas, checks, autorização de deploy e pendências | Veredito limitado ao escopo/ambiente e backlog |
 | Readiness → monitoring | Data de publicação, URLs alteradas, baseline disponível e definição de conversão | Plano de coleta ou análise sustentada pelos dados |
+| Claude SEO → técnica/writer/readiness/monitoring | Comando, alvo, escopo, dados observados, URL, ambiente, fonte e data, prioridade, lacunas e próxima ação autorizada | Confirmação do achado e decisão no modo do especialista |
 | Monitoring → técnica/writer | Achado, dados, incerteza, URLs, hipótese e critério de avaliação | Correção ou brief de conteúdo dentro do escopo autorizado |
+
+Para incorporar um relatório do Claude SEO, leve a evidência de cada achado relevante. Preserve a versão do site avaliada, a cobertura do crawl e os checks que dependeram de ferramentas indisponíveis. O veredito de prontidão usa os critérios e o ambiente de readiness.
 
 ## Estados independentes
 

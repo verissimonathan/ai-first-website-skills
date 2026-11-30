@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0 — 2026-11-30
+
+- Incluído o pacote oficial Claude SEO 2.6.2 com licença MIT e histórico da distribuição.
+- Adicionada a entrada $claude-seo no Codex com launcher e runtime isolados.
+- Documentado o handoff dos achados para técnica, editorial, prontidão, arquitetura e monitoramento.
+- Adicionada validação de instalação e independência do diretório do projeto auditado.
+
 ## 2.0.0 — 2026-11-05
 
 ### Adicionado

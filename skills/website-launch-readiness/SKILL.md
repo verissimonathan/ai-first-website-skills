@@ -29,6 +29,8 @@ Usar o [checklist de 40 verificações](references/launch-checklist.md) como cob
 5. Conferir a versão final: no mínimo, inspecionar conteúdo/HTML, canonical e robots das rotas afetadas, sitemap e links impactados, além dos scripts de projeto pertinentes; se houver deploy autorizado, publicar pelo processo existente e inspecionar as URLs em produção. Build aprovado não prova estado publicado.
 6. Fechar com o [relatório de prontidão](references/readiness-report.md). Para baseline/medição, usar `search-visibility-monitoring` se disponível; senão registrar URLs, data, eventos pretendidos, dados existentes e responsável pela coleta.
 
+Quando houver um relatório do $claude-seo, reaproveite os checks que cobrem a mesma versão e ambiente. Registre no veredito a evidência aplicável e as verificações de prontidão ainda pendentes.
+
 ## Regras de decisão
 
 - P0 conhecido não resolvido impede prontidão no escopo afetado. P0 não verificado impede certificar esse requisito, mas não impede concluir a auditoria nem trabalho independente.

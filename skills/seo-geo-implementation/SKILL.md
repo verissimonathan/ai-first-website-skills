@@ -30,6 +30,8 @@ Reutilizar briefing, mapa de rotas, pesquisa, decisões e autorizações existen
 5. Executar checks existentes pertinentes e inspecionar HTML/headers/XML do build alterado. Se publicação está autorizada e suas condições foram satisfeitas, prosseguir pelo mecanismo existente. Validar produção depois do deploy; não repetir aprovação já concedida.
 6. Registrar evidências e encaminhar lacunas editoriais ou de medição ao especialista apropriado, sem expandir o pedido.
 
+Quando disponível e pertinente ao escopo, use $claude-seo technical, page, sitemap ou schema para coletar evidências. Confirme os achados nas URLs ou no build alvo e registre-os no formato abaixo antes de propor uma ação.
+
 ## Invariantes
 
 - Implementado, validado localmente, validado em produção, indexado e citado são estados distintos, vinculados a URL, mecanismo e data.

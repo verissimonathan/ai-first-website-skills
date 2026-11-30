@@ -1,8 +1,8 @@
 # InfoAgent — AI-First Website Skills
 
-Pack de skills em português do Brasil para criar, preparar e melhorar sites comerciais com SEO, AEO e GEO. **Versão 2.0.0.**
+Pack de skills em português do Brasil para criar, preparar e melhorar sites comerciais com SEO, AEO e GEO. **Versão 2.1.0.**
 
-Cinco especialistas com responsabilidades distintas, utilizáveis em conjunto ou separadamente. O pack contém instruções e referências para agentes; não é um site pronto, plugin de CMS ou serviço de indexação. A configuração correta melhora a elegibilidade e a qualidade do site; ranking e citações precisam ser observados nas plataformas.
+Cinco especialistas do AI First Website Skills e uma entrada integrada para o Claude SEO, utilizáveis em conjunto ou separadamente. O pack reúne instruções, referências e ferramentas de auditoria para agentes. A configuração correta melhora a elegibilidade e a qualidade do site. Observe ranking e citações nas plataformas em que eles acontecem.
 
 ## Escolha por onde começar
 
@@ -13,6 +13,7 @@ Cinco especialistas com responsabilidades distintas, utilizáveis em conjunto ou
 | “Preciso corrigir canonical, robots, sitemap ou SEO técnico.” | [seo-geo-implementation](skills/seo-geo-implementation/SKILL.md) | Diagnóstico ou implementação técnica com evidências. |
 | “Preciso de pauta, brief, artigo ou revisão.” | [aeo-geo-content-writer](skills/aeo-geo-content-writer/SKILL.md) | A entrega editorial pedida, com fontes e handoff. |
 | “O que melhorou em busca, citações e leads?” | [search-visibility-monitoring](skills/search-visibility-monitoring/SKILL.md) | Baseline/análise, limites dos dados e backlog de evolução. |
+| “Quero rodar uma auditoria Claude SEO ou um diagnóstico especializado.” | [claude-seo](skills/claude-seo/SKILL.md) | Evidências por URL e encaminhamento para o especialista responsável. |
 
 Não é preciso começar pela construção quando o site já existe. Um pedido pontual usa a skill correspondente; o fluxo completo só é acionado quando o escopo exigir.
 
@@ -32,6 +33,10 @@ flowchart TD
     I --> D
     I --> E
     J[Site já existente] --> F
+    K[Claude SEO, auditoria sob demanda] --> D
+    K --> E
+    K --> F
+    K --> H
 ```
 
 As setas são handoffs de responsabilidade, não chamadas automáticas de código. O agente lê e aplica a skill seguinte quando ela está instalada e a próxima ação faz parte do pedido. Não precisa carregar as cinco skills em toda tarefa.
@@ -64,11 +69,28 @@ Antes do deploy, o resultado é local. Depois, é preciso verificar as URLs púb
 
 Distingue indexação, impressões, cliques, visitas atribuíveis, menções, citações, recomendações e leads. Relatórios nativos, referrers e amostras de prompts têm coberturas diferentes. O backlog gerado volta à técnica ou ao writer apenas no escopo autorizado.
 
+## Claude SEO no fluxo do AI First OS
+
+O repositório inclui a distribuição completa do [Claude SEO 2.6.2](https://github.com/AgriciDaniel/claude-seo/releases/tag/v2.6.2), com workflows, agentes, scripts, extensões, documentação e licença. A entrada do Codex é `$claude-seo`. O nome pode coexistir com uma instalação global que usa `$seo`.
+
+Use o Claude SEO para coletar evidências. Um achado técnico vai para `$seo-geo-implementation`. Uma lacuna de conteúdo vai para `$aeo-geo-content-writer`. `$website-launch-readiness` decide a prontidão com a evidência da versão e do ambiente corretos. `$search-visibility-monitoring` usa observações e dados comparáveis para montar um baseline ou avaliar mudanças.
+
+| Comando no Codex | Quando usar |
+| --- | --- |
+| `$claude-seo audit https://example.com` | Auditoria ampla com prioridades e evidências por URL |
+| `$claude-seo technical https://example.com` | Acesso, rastreamento, indexação, renderização e desempenho |
+| `$claude-seo geo https://example.com` | Descoberta e evidência para respostas geradas por IA |
+| `$claude-seo schema https://example.com` | Inspeção de dados estruturados |
+| `$claude-seo sitemap https://example.com` | Diagnóstico de descoberta de URLs |
+| `$claude-seo doctor` | Verificação do ambiente de scripts |
+
+O [índice original de comandos](skills/claude-seo/.bundle/skills/seo/SKILL.md) lista os demais fluxos. No Codex, use `$claude-seo` no lugar de `/seo`. Checks com dados de terceiros dependem das integrações pertinentes. Consulte a [documentação das extensões](skills/claude-seo/.bundle/extensions) e use conexões disponíveis no Codex para o alvo autorizado.
+
 ## Como uma skill passa trabalho à outra
 
 O handoff mínimo leva **projeto/domínio, objetivo, modo, artefatos existentes, fatos e fontes, autorizações vigentes, evidências, pendências e próxima ação com responsável**. Detalhes e exemplos estão em [contrato de handoff](docs/handoff-contract.md).
 
-Uma skill indisponível não pode ser considerada executada. O agente conclui o trabalho independente e informa a capacidade faltante. A pasta de cada skill é autocontida; links de referência não dependem de arquivos da raiz deste repositório.
+O Claude SEO fornece evidências e recomendações para o handoff. O especialista que recebe o achado confirma o estado da URL e executa a próxima etapa autorizada. O agente conclui o trabalho independente e informa a capacidade faltante. Cada pasta de skill inclui os recursos necessários para a instalação individual.
 
 | Capacidade | Responsável principal | Complemento quando necessário |
 | --- | --- | --- |
@@ -97,16 +119,25 @@ mkdir -p "$skill_target"
 for skill_source in skills/*; do
   skill_name="$(basename "$skill_source")"
   if [ -e "$skill_target/$skill_name" ]; then
-    echo "Já existe; comparar antes de atualizar: $skill_name"
+    echo "Já existe. Compare antes de atualizar: $skill_name"
   else
     cp -R "$skill_source" "$skill_target/$skill_name"
   fi
 done
 ```
 
-Para atualizar uma instalação existente, compare mudanças locais, faça backup **fora do diretório de descoberta de skills** e substitua a pasta escolhida pela versão completa. Não sobreponha personalizações sem revisão. Reabra a sessão/recarregue o catálogo conforme o runtime e confira se os cinco nomes aparecem. As instruções são compatíveis com o formato Agent Skills; a instalação e os metadados de interface podem variar em outros agentes.
+Para atualizar uma instalação existente, compare mudanças locais, faça backup **fora do diretório de descoberta de skills** e substitua a pasta escolhida pela versão completa. Não sobreponha personalizações sem revisão. Reabra a sessão/recarregue o catálogo conforme o runtime e confira se os seis nomes aparecem. As instruções são compatíveis com o formato Agent Skills; a instalação e os metadados de interface podem variar em outros agentes.
 
-Não há necessidade de instalar dependências Python para **usar** as skills. Python/PyYAML servem somente aos validadores do repositório.
+As instruções das seis skills podem ser lidas sem instalar dependências. Os scripts do Claude SEO usam um ambiente Python isolado. Para habilitá-los no macOS ou Linux, rode a partir do checkout do pack:
+
+```bash
+skills/claude-seo/scripts/claude-seo setup
+skills/claude-seo/scripts/claude-seo doctor --json
+```
+
+Use Python 3.11 a 3.14, conforme o launcher da versão incluída. O setup completo também instala o Chromium. Use `setup --skip-browser` para um ambiente sem renderização e screenshots. O runtime usa `XDG_DATA_HOME` ou `~/.local/share` e grava em `ai-first-website-skills/claude-seo`. `CLAUDE_SEO_DATA_DIR` permite definir outro diretório. O launcher funciona também a partir da pasta instalada. As credenciais seguem os perfis do upstream. O diretório pode ser definido por `CLAUDE_SEO_PROFILE_DIR`.
+
+O bundle preserva os [instaladores originais](skills/claude-seo/.bundle/README.md) para Claude Code e as instruções de outros hosts. As extensões que usam contas, APIs ou MCPs têm configuração própria. Python e PyYAML também são usados na validação do pack.
 
 ## Exemplos de uso
 
@@ -155,6 +186,7 @@ skills/
   aeo-geo-content-writer/
   website-launch-readiness/
   search-visibility-monitoring/
+  claude-seo/             # entrada Codex e bundle oficial em .bundle/
 ```
 
 Cada pasta contém `SKILL.md`, metadados em `agents/openai.yaml` e referências carregadas conforme a tarefa. Consulte:
@@ -165,4 +197,4 @@ Cada pasta contém `SKILL.md`, metadados em `agents/openai.yaml` e referências 
 - [Validação e manutenção](docs/maintenance.md).
 - [Changelog](CHANGELOG.md).
 
-As regras dependentes de plataforma devem ser revalidadas em fontes oficiais durante o uso. A documentação da v2 foi revisada em **5 de novembro de 2026**.
+As regras dependentes de plataforma devem ser revalidadas em fontes oficiais durante o uso. A integração com Claude SEO foi documentada em **30 de novembro de 2026**.

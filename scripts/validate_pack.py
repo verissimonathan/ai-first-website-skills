@@ -66,7 +66,11 @@ def validate_pack(root):
             short = interface.get('short_description', '')
             if not isinstance(short, str) or not 25 <= len(short) <= 64:
                 errors.append(f'{label}: short_description must contain 25–64 characters')
+        vendored_bundle = folder / '.bundle' if folder.name == 'claude-seo' else None
         for doc in folder.rglob('*.md'):
+            # The bundled upstream sources have their own documentation conventions.
+            if vendored_bundle in doc.parents:
+                continue
             # Ignore fenced examples: their sample destinations are not package resources.
             prose = re.sub(r'^```[^\n]*\n.*?^```\s*$', '', doc.read_text(encoding='utf-8'), flags=re.M | re.S)
             for raw in LINK.findall(prose):

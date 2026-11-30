@@ -31,3 +31,11 @@ A CI protege a estrutura; avaliação humana/agente protege decisões. Não apre
 Revalidar recursos de busca, crawlers, IPs, schemas elegíveis, relatórios, APIs e controles ao executar trabalho dependente deles. Registrar URL e data. No conflito entre uma referência antiga do pack e a documentação oficial atual, explicitar o conflito e usar a orientação atual confirmada.
 
 Não transportar tokens, JSONs OAuth, dados privados de clientes ou resultados reais de consultas para este repositório público.
+
+## Atualizar o Claude SEO
+
+O código de terceiros fica em skills/claude-seo/.bundle, com o commit de origem fixado no frontmatter da skill. Para atualizar, confira a nova release, extraia o commit aprovado em uma pasta limpa e troque somente o bundle. Preserve a licença e os créditos. Atualize o número da versão, o commit, as instruções do launcher que mudarem e o changelog.
+
+O validador local verifica a entrada do Codex e seus links. Os arquivos Markdown da distribuição upstream seguem a estrutura do projeto de origem. Compare a árvore incorporada com a release e execute doctor, setup e uma análise de HTML local pela entrada do pack. Para testar a instalação, copie a pasta claude-seo inteira para um diretório temporário e rode o launcher fora do checkout.
+
+Conectores e credenciais são configurados por ambiente. As configurações, o Chromium, o runtime instalado e os resultados de auditoria ficam fora da distribuição.

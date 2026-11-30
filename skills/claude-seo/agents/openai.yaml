@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claude SEO"
+  short_description: "Auditorias técnicas, GEO e SEO com evidências"
+  default_prompt: "Use $claude-seo para auditar o alvo indicado e encaminhar os achados ao especialista do AI First Website Skills."
